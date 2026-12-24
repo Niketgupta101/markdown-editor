@@ -1,0 +1,29 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  backend:
+    build: ./backend
+    environment:
+      DATA_FOLDER: /data
+      GOTENBERG_URL: http://gotenberg:3000
+    volumes:
+      - data:/data
+    restart: unless-stopped
+    depends_on:
+      - gotenberg
+
+  gotenberg:
+    image: gotenberg/gotenberg:9.16.0-chromium
+    # only reachable from this machine, so the backend can also run outside docker during development
+    ports:
+      - "127.0.0.1:3030:3000"
+    mem_limit: 2g
+    restart: unless-stopped
+
+volumes:
+  data:

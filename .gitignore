@@ -1,0 +1,10 @@
+node_modules
+dist
+.next
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+backend/data
+backend/src/generated
+# written by next dev
+frontend/AGENTS.md
