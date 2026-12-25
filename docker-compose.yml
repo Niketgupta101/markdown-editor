@@ -22,6 +22,8 @@ services:
     # only reachable from this machine, so the backend can also run outside docker during development
     ports:
       - "127.0.0.1:3030:3000"
+    # documents contain no scripts, so none should run
+    command: gotenberg --chromium-disable-javascript=true --api-timeout=60s
     mem_limit: 2g
     restart: unless-stopped
 
