@@ -1,0 +1,15 @@
+.codeBlock {
+  position: relative;
+}
+
+.codeBlock pre {
+  margin: 0;
+  /* room for the button */
+  padding-right: var(--space-12);
+}
+
+.copy {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+}

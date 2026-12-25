@@ -1,0 +1,200 @@
+.page {
+  position: relative;
+  width: min(100% - 2 * var(--space-4), var(--width-page));
+  margin: var(--space-3) auto var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-background);
+}
+
+.content {
+  min-height: 75vh;
+  padding: var(--space-12);
+  outline: none;
+  overflow-wrap: break-word;
+}
+
+.content :global(.node-codeBlock) {
+  margin: 1em 0;
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5,
+.content h6 {
+  margin: 1.5em 0 0.5em;
+  line-height: 1.25;
+}
+
+.content h1 {
+  font-size: var(--text-title);
+}
+
+.content h2 {
+  font-size: var(--text-heading);
+}
+
+.content h3 {
+  font-size: var(--text-large);
+}
+
+.content h4,
+.content h5,
+.content h6 {
+  font-size: var(--text-body);
+}
+
+.content p {
+  margin: 0.75em 0;
+}
+
+.content li > p {
+  margin: 0.25em 0;
+}
+
+.content a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline 1px var(--color-link-underline);
+  text-underline-offset: 4px;
+}
+
+.content code {
+  padding: 1px var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-hover);
+  font-family: var(--font-code);
+  font-size: 0.9em;
+}
+
+.content pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-code-block);
+}
+
+.content pre code {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.content blockquote {
+  margin: 1em 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-large);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.content blockquote > :first-child {
+  margin-top: 0;
+}
+
+.content blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.content blockquote :not(pre) > code {
+  border-color: transparent;
+  background: var(--color-primary-border);
+}
+
+.content hr {
+  margin: var(--space-8) 0;
+  border: none;
+  border-top: 1px solid var(--color-border);
+}
+
+.content :global(.tableWrapper) {
+  overflow-x: auto;
+}
+
+.content table {
+  width: 100%;
+  margin: 1em 0;
+  border-collapse: collapse;
+}
+
+.content th,
+.content td {
+  position: relative;
+  min-width: 80px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.content th {
+  background: var(--color-page);
+}
+
+.content td code {
+  /* a long address breaks, so the table fits the page */
+  overflow-wrap: anywhere;
+}
+
+.content td > p,
+.content th > p {
+  margin: 0;
+}
+
+.content :global(.selectedCell) {
+  background: var(--color-primary-light);
+}
+
+.content ul[data-type="taskList"] {
+  padding-left: 0;
+  list-style: none;
+}
+
+.content ul[data-type="taskList"] li {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.content ul[data-type="taskList"] li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.content ul[data-type="taskList"] input {
+  margin-top: 0.5em;
+  accent-color: var(--color-primary);
+}
+
+/* only on the empty line or heading with the cursor, and not under an image that is uploading */
+.content > :is(p, h1, h2, h3, h4, h5, h6):global(.is-empty):not(:has([data-upload]))::before {
+  float: left;
+  height: 0;
+  color: var(--color-text-muted);
+  content: attr(data-placeholder);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .content {
+    padding: var(--space-6);
+  }
+}
+
+.content [data-upload] {
+  display: block;
+  margin: var(--space-4) 0;
+  padding: var(--space-6);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  text-align: center;
+}

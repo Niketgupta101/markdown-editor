@@ -1,0 +1,202 @@
+.node {
+  display: block;
+}
+
+/* as wide as the page, but never larger than its real size */
+.frame {
+  position: relative;
+  display: block;
+  margin: 0 auto;
+}
+
+.canvas {
+  position: relative;
+  display: block;
+  /* lets the text input scale with the image */
+  container-type: inline-size;
+  cursor: pointer;
+  user-select: none;
+}
+
+.canvas[data-selected="true"] {
+  cursor: default;
+}
+
+.canvas[data-selected="true"] .picture {
+  outline: 2px solid var(--color-primary);
+}
+
+.canvas[data-drawing="true"] {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* a white screenshot would blend into the page. an outline takes no space, so positions stay exact */
+  outline: 1px solid var(--color-border);
+}
+
+.externalImage {
+  display: block;
+  max-width: 100%;
+  margin: 0 auto;
+  outline: 1px solid var(--color-border);
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 160px;
+  background: var(--color-page);
+  color: var(--color-text-muted);
+}
+
+/* takes no space, and stays in view while scrolling along a tall image */
+.toolbarPlace {
+  position: sticky;
+  /* below the header, the text toolbar and its own height */
+  top: calc(var(--height-header) * 3);
+  z-index: 1;
+  display: flex;
+  height: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  height: max-content;
+  /* centred without colours. it starts at a fixed place, so the tools do not move when colours appear */
+  margin-left: calc(50% - 146px);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-background);
+  box-shadow: var(--shadow-popup);
+  transform: translateY(calc(-100% - var(--space-2)));
+}
+
+.toolbarDivider {
+  width: 1px;
+  height: 20px;
+  margin: 0 var(--space-1);
+  background: var(--color-border);
+}
+
+.color {
+  width: 20px;
+  height: 20px;
+  margin: 0 2px;
+  padding: 0;
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.color[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--color-primary);
+}
+
+.outlineArea {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.outline {
+  position: absolute;
+  border: 1px dashed var(--color-primary);
+  cursor: move;
+}
+
+/* its own border already shows where it is */
+.outline[data-type="rectangle"] {
+  border: none;
+}
+
+.handle {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-primary);
+  border-radius: 50%;
+  background: var(--color-background);
+  transform: translate(-50%, -50%);
+}
+
+.handle[data-handle="top-left"],
+.handle[data-handle="bottom-right"] {
+  cursor: nwse-resize;
+}
+
+.handle[data-handle="top-right"],
+.handle[data-handle="bottom-left"] {
+  cursor: nesw-resize;
+}
+
+.handle[data-handle="top"],
+.handle[data-handle="bottom"] {
+  cursor: ns-resize;
+}
+
+.handle[data-handle="left"],
+.handle[data-handle="right"] {
+  cursor: ew-resize;
+}
+
+.handle[data-handle="start"],
+.handle[data-handle="end"] {
+  cursor: move;
+}
+
+.textInput {
+  position: absolute;
+  min-width: 4em;
+  /* as wide as its text */
+  field-sizing: content;
+  padding: 0;
+  border: none;
+  outline: 1px dashed var(--color-primary);
+  background: var(--color-background);
+  font-family: Arial, "Liberation Sans", sans-serif;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.cropDialog {
+  max-width: none;
+}
+
+.cropCanvas {
+  position: relative;
+  margin-bottom: var(--space-6);
+  touch-action: none;
+  user-select: none;
+}
+
+.cropShade {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cropHole {
+  position: absolute;
+  box-shadow: 0 0 0 9999px var(--color-backdrop);
+}
+
+.cropBox {
+  position: absolute;
+  outline: 2px solid var(--color-primary);
+  cursor: move;
+}
+
+.space {
+  flex: 1;
+}

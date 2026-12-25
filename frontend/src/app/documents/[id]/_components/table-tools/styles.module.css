@@ -1,0 +1,57 @@
+/* everything is placed around the table, inside the page */
+.tools > * {
+  position: absolute;
+}
+
+.tools > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-small);
+  background: var(--color-hover);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.tools > button:hover {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.tools > button[aria-expanded="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.rowHandle {
+  width: 14px;
+  margin-left: -16px;
+}
+
+.columnHandle {
+  height: 14px;
+  margin-top: -16px;
+}
+
+.addRow {
+  height: 14px;
+  margin-top: 2px;
+}
+
+.addColumn {
+  width: 14px;
+  margin-left: 2px;
+}
+
+/* what the open menu will change */
+.highlight {
+  outline: 2px solid var(--color-primary);
+  pointer-events: none;
+}
+
+.menuPlace {
+  z-index: 1;
+  margin: var(--space-1);
+}
