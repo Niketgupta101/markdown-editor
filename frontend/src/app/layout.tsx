@@ -1,14 +1,21 @@
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/inter/wght-italic.css";
+import "@fontsource-variable/source-serif-4";
+import { Metadata } from "next";
+import "src/styles/theme.css";
+import "src/styles/base.css";
+import RootLayoutClient from "./layout-client";
 
 export const metadata: Metadata = {
-  title: "Markdown and screenshot editor",
+  title: "Documents",
 };
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <RootLayoutClient>{children}</RootLayoutClient>
+      </body>
     </html>
   );
 }

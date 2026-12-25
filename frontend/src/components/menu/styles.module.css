@@ -1,0 +1,37 @@
+.menu {
+  position: relative;
+  width: 220px;
+  /* less than half of the space below the toolbar, so it always fits above or below the cursor */
+  max-height: min(320px, 50vh - 1.5 * var(--height-header));
+  overflow-y: auto;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-background);
+  box-shadow: var(--shadow-popup);
+}
+
+.menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2);
+  border: none;
+  border-radius: var(--radius-small);
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+  outline: none;
+  background: var(--color-hover);
+}
+
+.menu button[aria-selected="true"],
+.menu button[aria-checked="true"] {
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+}

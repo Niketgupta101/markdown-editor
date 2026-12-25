@@ -1,0 +1,111 @@
+.frame {
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-background);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  /* a long name is cut off instead of widening its column */
+  table-layout: fixed;
+}
+
+.table th {
+  padding: var(--space-3) var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-align: left;
+}
+
+.table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.table th button:hover,
+.table th[aria-sort] button {
+  color: var(--color-text);
+}
+
+.table td {
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.table tbody tr {
+  position: relative;
+}
+
+.table tbody tr:hover,
+.table tbody tr:focus-within {
+  background: var(--color-hover);
+}
+
+.name div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.name a {
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.cover {
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 64px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+
+.table .time {
+  width: 180px;
+}
+
+.table td.time {
+  color: var(--color-text-muted);
+}
+
+.table .delete {
+  width: 80px;
+}
+
+/* above the link that covers the row */
+.delete button {
+  position: relative;
+}
+
+/* leaves the space to the name */
+@media (max-width: 640px) {
+  .table .time {
+    display: none;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-3);
+  }
+
+  .table .delete {
+    width: 56px;
+  }
+}

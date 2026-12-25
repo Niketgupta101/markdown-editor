@@ -1,0 +1,19 @@
+.message {
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+}
+
+.message h2 {
+  margin: 0;
+  font-size: var(--text-large);
+}
+
+.message p {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.message a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
