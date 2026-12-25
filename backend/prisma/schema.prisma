@@ -9,10 +9,74 @@ datasource db {
 
 model Document {
   id             String   @id @default(uuid())
-  title          String
+  // empty until the user renames the document, it shows its first heading until then
+  title          String?
+  // the title or first heading, kept here so the database can search and sort by it
+  shownTitle     String   @default("Untitled")
   markdown       String
   // goes up by one on every save, so a save based on an older copy can be detected
   revision       Int      @default(1)
   createdAt      DateTime @default(now())
   lastModifiedAt DateTime @updatedAt
+
+  versions   DocumentVersion[]
+  pdfExports PdfExport[]
+}
+
+// an older copy of a document
+model DocumentVersion {
+  id             String   @id @default(uuid())
+  documentId     String
+  title          String?
+  markdown       String
+  // when this older text was last edited, createdAt is when it was copied
+  lastModifiedAt DateTime
+  createdAt      DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, createdAt])
+}
+
+// an uploaded image, its file is never changed
+model Image {
+  id        String   @id
+  mimeType  String
+  width     Int
+  height    Int
+  createdAt DateTime @default(now())
+
+  edits ImageEdit[]
+}
+
+// one saved state of an image with its full crop and annotations, never changed after it is saved
+model ImageEdit {
+  id          String   @id @default(uuid())
+  imageId     String
+  crop        Json?
+  annotations Json
+  createdAt   DateTime @default(now())
+
+  image Image @relation(fields: [imageId], references: [id])
+}
+
+enum PdfExportStatus {
+  waiting
+  running
+  ready
+  failed
+}
+
+model PdfExport {
+  id           String          @id @default(uuid())
+  documentId   String
+  // the document as it was when the export was requested
+  title        String
+  markdown     String
+  status       PdfExportStatus @default(waiting)
+  errorMessage String?
+  createdAt    DateTime        @default(now())
+  finishedAt   DateTime?
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
 }

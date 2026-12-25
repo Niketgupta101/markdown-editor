@@ -1,5 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { GOTENBERG_URL } from "../../environment.js";
+import { GOTENBERG_URL } from "../../app.constants.js";
 import { PrismaService } from "../prisma/prisma.service.js";
 
 @Injectable()
@@ -30,6 +30,8 @@ export class HealthService {
   async _pingGotenberg() {
     const response = await fetch(`${GOTENBERG_URL}/health`, { signal: AbortSignal.timeout(2000) });
 
-    if (!response.ok) throw new Error(`Gotenberg answered ${response.status}`);
+    if (!response.ok) {
+      throw new Error(`Gotenberg answered ${response.status}`);
+    }
   }
 }

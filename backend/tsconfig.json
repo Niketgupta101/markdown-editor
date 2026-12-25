@@ -2,14 +2,15 @@
   "compilerOptions": {
     "target": "ES2023",
     "module": "nodenext",
-    "rootDir": "src",
+    "rootDir": ".",
     "outDir": "dist",
     "strict": true,
     "strictPropertyInitialization": false,
     "skipLibCheck": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "types": ["node"]
+    "types": ["node", "multer"]
   },
-  "include": ["src"]
+  "include": ["src", "prisma/seed"],
+  "exclude": ["src/**/*.spec.ts"]
 }
